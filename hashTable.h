@@ -4,10 +4,32 @@
 
 #ifndef DOMES_2024_HASHTABLE_H
 #define DOMES_2024_HASHTABLE_H
+#include <string>
 
+using namespace std;
+class hashTable{
+private:
+    int capacity;
+    int size;
+    int* array;
+    bool* valid;
 
-class hashTable {
+    //hash funtion
+    int hashFunction(int num, int cap);
 
+    void resize();
+public:
+    //Constructor
+    hashTable();
+
+    // getter επιστρεφει το πληθος των αντικειμενων
+    int getSize() const;
+
+    //Search function returns "SUCCESS" or "FAILURE"
+    string search(int num);
+
+    //insert function
+    void insert(int num);
 };
 
 
