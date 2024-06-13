@@ -3,6 +3,7 @@
 //
 
 //nick
+//Nikiforos Grekos
 #include "hashTable.h"
 #include <string>
 using namespace std;

@@ -1,13 +1,52 @@
 //
 // Created by George Albanidis on 16/5/24.
 //
+// Nikiforos Grekos
 
 #ifndef DOMES_2024_GRAPH_H
 #define DOMES_2024_GRAPH_H
-
+#include <string>
+using namespace std;
 
 class graph {
+private:
+    int numOfVer;
+    int numOfEdg;
+    //array of vert
+    int *ver;
+    //matrix representing the edges between vertices
+    int **arr;
+    //runs dfs algorith
+    void dfs(int node, bool* visited);
+public:
+    void printGraphArray();
+    //constructor
+    graph();
+    //decostructor
+    ~graph();
 
+    //getter for number of vertices
+    int getNumOfVer() const;
+    //getter for number of edges
+    int getNumOfEdg() const;
+
+    //adds a vertice if it doesn't exist allready and returns its index
+    int addVer(int v);  
+
+    //computes and returns the cost of the smallest route from vertices "num1" to "num2" if no routes exist returns -1
+    int computeShortestPath(int num1, int num2);
+
+    //returns the total weight of the smallest spanning tree of the graph (not working yet)
+    int computeSpanningTree();
+
+    //returns the number of conected components of the graph
+    int findConnectedComponents();
+
+    //insets an edge if it doesn't exists (it will also isert any new vertices)
+    void insert(int num1, int num2, int weight);
+
+    // deletes an edge betwin vertices num1 and num2
+    void deleteEdge(int num1, int num2);
 };
 
 

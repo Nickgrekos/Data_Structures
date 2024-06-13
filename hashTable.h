@@ -1,7 +1,7 @@
 //
 // Created by George Albanidis on 16/5/24.
 //
-
+//Nikiforos Grekos
 #ifndef DOMES_2024_HASHTABLE_H
 #define DOMES_2024_HASHTABLE_H
 #include <string>
@@ -16,7 +16,7 @@ private:
 
     //hash funtion
     int hashFunction(int num, int cap);
-
+    //expands the size of the hash table
     void resize();
 public:
     //Constructor
