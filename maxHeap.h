@@ -6,9 +6,35 @@
 #define DOMES_2024_MAXHEAP_H
 
 
-class maxHeap {
 
+#include <string>
+
+class MaxHeap {
+public:
+    MaxHeap();
+    MaxHeap(const std::string& filename);
+    MaxHeap(int* array, int size);
+
+    ~MaxHeap();
+
+    void insert(int key);
+    int extractMax();
+    int getMax() const;
+    bool isEmpty() const;
+    void printHeap() const;
+
+private:
+    int* heap;
+    int capacity;
+    int size;
+
+    void heapifyUp(int index);
+    void heapifyDown(int index);
+    void buildHeap();
+    void readFromFile(const std::string& filename);
+    void resize();
 };
+
 
 
 #endif //DOMES_2024_MAXHEAP_H

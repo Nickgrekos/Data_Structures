@@ -6,9 +6,45 @@
 #define DOMES_2024_AVLTREE_H
 
 
-class AVLTree {
+#include <iostream>
 
+struct Node {
+    int key;
+    Node* left;
+    Node* right;
+    int height;
+
+    Node(int k) : key(k), left(nullptr), right(nullptr), height(1) {}
 };
+
+class AVLTree {
+public:
+    AVLTree();
+    ~AVLTree();
+
+    void insert(int key);
+    void remove(int key);
+    bool find(int key) const;
+    void printTree() const;
+
+private:
+    Node* root;
+
+    Node* insert(Node* node, int key);
+    Node* remove(Node* node, int key);
+    Node* findMin(Node* node) const;
+    Node* removeMin(Node* node);
+    Node* rotateLeft(Node* node);
+    Node* rotateRight(Node* node);
+    Node* balance(Node* node);
+    int height(Node* node) const;
+    int balanceFactor(Node* node) const;
+    void updateHeight(Node* node);
+    void printTree(Node* node, int indent) const;
+    void destroyTree(Node* node);
+};
+
+
 
 
 #endif //DOMES_2024_AVLTREE_H
