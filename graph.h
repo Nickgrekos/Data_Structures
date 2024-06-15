@@ -33,13 +33,13 @@ public:
     //adds a vertice if it doesn't exist allready and returns its index
     int addVer(int v);  
 
-    //computes and returns the cost of the smallest route from vertices "num1" to "num2" if no routes exist returns -1
+    //computes and returns the cost of the smallest route from vertices "num1" to "num2" if no routes exist returns -1 (using dijkstra's algorithm)
     int computeShortestPath(int num1, int num2);
 
-    //returns the total weight of the smallest spanning tree of the graph (not working yet)
+    //returns the total weight of the smallest spanning tree of the graph (using prim's algorithm)
     int computeSpanningTree();
 
-    //returns the number of conected components of the graph
+    //returns the number of conected components of the graph (using dfs)
     int findConnectedComponents();
 
     //insets an edge if it doesn't exists (it will also isert any new vertices)
