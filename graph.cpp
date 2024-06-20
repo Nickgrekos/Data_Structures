@@ -217,75 +217,54 @@ void quickSort(int* minEdge, int** verIndx, int low, int high) {
 }
 
 int graph::computeSpanningTree() {
-    int i,j,n;
+    int i,j,min,indxOfmin,sum;
+    bool allVerVisited;
 
-    //array that shorts all the edges in the graph form the smallest to largerst
-    int *minEdge;
-    minEdge = new int[numOfEdg];
+    // array that keeps track of witch vertices have been viseted
+    bool* visited =  new bool[numOfVer];
+    for (i=0; i<numOfVer; i++)
+        visited[i] = false;
 
-    //array parallel to minEdge array that stores the two vertices that the edge is connecting
-    int **verIndx;
-    verIndx = new int*[numOfEdg];
-    for (i=0; i<numOfEdg; i++)
-        verIndx[i] = new int[2];
+    //prim's arlgorith
+    visited[0] = true;
+    sum = 0;
+    do {
+        //search for the smallest edge from the visited vertices that conects to an unvisited one
+        min = std::numeric_limits<int>::max();
+        indxOfmin = -1;
 
-    //finds all the existing vertices form the matrix arr puts them in the minEdge array allong with there connected vertices
-    n =0;
-    for(i=0; i<numOfVer; i++) {
-        for(j=i+1; j<numOfVer; j++) {
-            if (arr[i][j] != 0) {
-                minEdge[n] = arr[i][j];
-                verIndx[n][0] = i;
-                verIndx[n][1] = j;
-                n++;
+        for(i=0; i<numOfVer; i++) {
+            if (visited[i]) {
+                for(j=0;j<numOfVer; j++) {
+                    if (arr[i][j]<min && arr[i][j]!=0 && !visited[j]) {
+                        min = arr[i][j];
+                        indxOfmin = j;
+                    }
+                }
             }
         }
-    }
-
-    //runs a quick short in the minEdge array
-    quickSort(minEdge, verIndx, 0, numOfEdg - 1);
-
-    //print (to be deleted)
-    std::cout << "Sorted edges by weight: " << std::endl;
-    for (i = 0; i < numOfEdg; i++){
-        std::cout << "Edge: " << verIndx[i][0] << "-" << verIndx[i][1] << " Weight: " << minEdge[i] << std::endl;
-    }
-
-    bool *connected;
-    connected = new bool[numOfEdg];
-    for (i=0; i<numOfEdg; i++)
-        connected[i] = false;
-
-
-
-    //run kruskal's algorithm
-    i=0;
-    int numOfConnectedEdges = 0;
-    int sum = 0;
-    //the smallest spanning tree always has n-1 edges (n= number of vertices)
-    /*
-    while (numOfConnectedEdges < numOfVer-1) {
-        //funtion that returns true if by adding the i edge creates a cycle
-
-        if(!createsCycle(minEdge, verIndx, connected, i)){
-            sum += minEdge[i];
-            connected[i] = true;
-            numOfConnectedEdges++;
+        //adds the new vertex to visited array
+        if (indxOfmin!= -1) {
+            visited[indxOfmin] = true;
+            sum += min;
         }
-        i++;
-    }
-    */
+
+        //checks if there are any unvisited verices left
+        allVerVisited = true;
+        for (i=0; i<numOfVer; i++) {
+            if(!visited[i]) {
+                allVerVisited = false;
+                break;
+            }
+        }
+    }while(!allVerVisited);
 
     // Free allocated memory
-    delete[] connected;
-    delete[] minEdge;
-    for (i = 0; i < numOfEdg; i++) {
-        delete[] verIndx[i];
-    }
-    delete[] verIndx;
+    delete[] visited;
 
     // return sum;
-    return 0;
+    return sum;
+
 }
 
 int graph::findConnectedComponents() {
@@ -297,7 +276,7 @@ int graph::findConnectedComponents() {
     int count = 0;
 
     //find the number of connected components
-    for (int i = 0; i < numOfVer; ++i) {
+    for (i = 0; i < numOfVer; ++i) {
         if (!visited[i]) {
             dfs(i, visited);
             ++count;
