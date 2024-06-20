@@ -8,7 +8,7 @@
 #include <string>
 using namespace std;
 
-class graph {
+class Graph {
 private:
     int numOfVer;
     int numOfEdg;
@@ -21,9 +21,9 @@ private:
 public:
     void printGraphArray();
     //constructor
-    graph();
+    Graph();
     //decostructor
-    ~graph();
+    ~Graph();
 
     //getter for number of vertices
     int getNumOfVer() const;
@@ -36,10 +36,10 @@ public:
     //computes and returns the cost of the smallest route from vertices "num1" to "num2" if no routes exist returns -1 (using dijkstra's algorithm)
     int computeShortestPath(int num1, int num2);
 
-    //returns the total weight of the smallest spanning tree of the graph (using prim's algorithm)
+    //returns the total weight of the smallest spanning tree of the Graph (using prim's algorithm)
     int computeSpanningTree();
 
-    //returns the number of conected components of the graph (using dfs)
+    //returns the number of conected components of the Graph (using dfs)
     int findConnectedComponents();
 
     //insets an edge if it doesn't exists (it will also isert any new vertices)

@@ -4,9 +4,9 @@
 //Nikiforos Grekos
 #include <iostream>
 #include <limits>
-#include "graph.h"
+#include "Graph.h"
 
-void graph::dfs(int node, bool *visited) {
+void Graph::dfs(int node, bool *visited) {
     visited[node] = true;
     for (int i = 0; i < numOfVer; ++i) {
         if (arr[node][i]!=0 && !visited[i]) {
@@ -16,7 +16,7 @@ void graph::dfs(int node, bool *visited) {
 }
 
 //suporting funtion for debuging
-void graph::printGraphArray() {
+void Graph::printGraphArray() {
     for(int i=0; i<numOfVer; i++) {
         for( int j=0; j<numOfVer; j++) {
             cout << arr[i][j]<< " ";
@@ -25,12 +25,12 @@ void graph::printGraphArray() {
     }
 }
 
-graph::graph() {
+Graph::Graph() {
     numOfVer = 0;
     numOfEdg = 0;
 }
 
-graph::~graph() {
+Graph::~Graph() {
     for (int i = 0; i < numOfVer; ++i) {
         delete[] arr[i];
     }
@@ -38,15 +38,15 @@ graph::~graph() {
     delete[] ver;
 }
 
-int graph::getNumOfVer() const {
+int Graph::getNumOfVer() const {
     return numOfVer;
 }
 
-int graph::getNumOfEdg() const {
+int Graph::getNumOfEdg() const {
     return numOfEdg;
 }
 
-int graph::addVer(int v) {
+int Graph::addVer(int v) {
     //checks if it is the fist vertex
     if (numOfVer==0) {
         ver = new int[1];
@@ -98,7 +98,7 @@ int graph::addVer(int v) {
     return numOfVer-1;
 }
 
-int graph::computeShortestPath(int num1, int num2) {
+int Graph::computeShortestPath(int num1, int num2) {
     // check if the verices exist and finds there places in the array
     int num1indx = -1;
     int num2indx = -1;
@@ -216,7 +216,7 @@ void quickSort(int* minEdge, int** verIndx, int low, int high) {
     }
 }
 
-int graph::computeSpanningTree() {
+int Graph::computeSpanningTree() {
     int i,j,min,indxOfmin,sum;
     bool allVerVisited;
 
@@ -267,7 +267,7 @@ int graph::computeSpanningTree() {
 
 }
 
-int graph::findConnectedComponents() {
+int Graph::findConnectedComponents() {
     int i;
     //array that keeps track of witch vertices have been visited
     bool* visited =  new bool[numOfVer];
@@ -288,7 +288,7 @@ int graph::findConnectedComponents() {
     return count;
 }
 
-void graph::insert(int num1, int num2, int weight){
+void Graph::insert(int num1, int num2, int weight){
     // check if the verices exist and finds there places in the array
     int num1indx = -1;
     int num2indx = -1;
@@ -317,7 +317,7 @@ void graph::insert(int num1, int num2, int weight){
     }
 }
 
-void graph::deleteEdge(int num1, int num2) {
+void Graph::deleteEdge(int num1, int num2) {
     // check if the verices exist and finds there places in the array
     int num1indx = -1;
     int num2indx = -1;

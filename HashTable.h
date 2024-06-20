@@ -7,7 +7,7 @@
 #include <string>
 
 using namespace std;
-class hashTable{
+class HashTable{
 private:
     int capacity;
     int size;
@@ -20,7 +20,7 @@ private:
     void resize();
 public:
     //Constructor
-    hashTable();
+    HashTable();
 
     // getter επιστρεφει το πληθος των αντικειμενων
     int getSize() const;

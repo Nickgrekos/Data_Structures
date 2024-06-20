@@ -4,24 +4,215 @@
 //nick
 #include <iostream>
 #include <string>
-#include <graph.h>
+#include <Graph.h>
 #include <maxHeap.h>
 #include <AVLTree.h>
 #include <miniHeap.h>
+#include <fstream>
+#include <sstream>
+#include <chrono>
+
 using namespace std;
-#include "hashTable.h"
+#include "HashTable.h"
+
+
+
+//φτιαχνει ενα στρινγ για να ρο σρησημοποιησουμε υσ εισοδο για τησ δομες
+std::string built(const std::string& filename){
+    std::ifstream inputFile(filename); // Ανοίγει το αρχείο "filename.txt" για ανάγνωση
+
+    if (!inputFile.is_open()) {
+        std::cerr << "Unable to open file\n";
+    } else {
+        // Εδώ μπορείς να διαβάζεις το αρχείο γραμμή προς γραμμή
+        std::string line;
+        std::stringstream buffer;
+        while (std::getline(inputFile, line)) {
+            // Εδώ μπορείς να εκτυπώνεις ή να επεξεργάζεσαι τη γραμμή όπως θες
+            buffer << line << " ";
+        }
+        std::string final = buffer.str();
+        inputFile.close(); // Κλείσιμο του αρχείου μετά το πέρας της ανάγνωσης
+        if (!final.empty() && final.back() == ' ') {
+            final.pop_back();
+        }
+        return final;
+    }
+}
+
+
+bool contains(const std::string& mainStr, const std::string& subStr) {
+    // Use the find method to check for the substring
+    if (mainStr.find(subStr) != std::string::npos) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+int caseCode(const std::string& line) {
+    if (contains(line, "BUILD MINHEAP"))
+        return 1;
+    else if (contains(line, "BUILD MAXHEAP"))
+        return 2;
+    else if (contains(line, "BUILD AVLTREE"))
+        return 3;
+    else if (contains(line, "BUILD GRAPH"))
+        return 4;
+    else if (contains(line, "BUILD HASHTABLE"))
+        return 5;
+    else if (contains(line, "GETSIZE MINHEAP"))
+        return 6;
+    else if (contains(line, "GETSIZE MAXHEAP"))
+        return 7;
+    else if (contains(line, "GETSIZE AVLTREE"))
+        return 8;
+    else if (contains(line, "GETSIZE GRAPH"))
+        return 9;
+    else if (contains(line, "GETSIZE HASHTABLE"))
+        return 10;
+    else if (contains(line, "FINDMIN MINHEAP"))
+        return 11;
+    else if (contains(line, "FINDMAX MAXHEAP"))
+        return 12;
+    else if (contains(line, "FINDMIN AVLTREE"))
+        return 13;
+    else if (contains(line, "SEARCH AVLTREE"))
+        return 14;
+    else if (contains(line, "SEARCH HASHTABLE"))
+        return 15;
+    else if (contains(line, "COMPUTESHORTESTPATH GRAPH"))
+        return 16;
+    else if (contains(line, "COMPUTESPANNINGTREE GRAPH"))
+        return 17;
+    else if (contains(line, "FINDCONNECTEDCOMPONENTS GRAPH"))
+        return 18;
+    else if (contains(line, "INSERT MAXHEAP"))
+        return 19;
+    else if (contains(line, "INSERT MINHEAP"))
+        return 20;
+    else if (contains(line, "INSERT AVLTREE"))
+        return 21;
+    else if (contains(line, "INSERT HASHTABLE"))
+        return 22;
+    else if (contains(line, "INSERT GRAPH"))
+        return 23;
+    else if (contains(line, "DELETEMIN MINHEAP"))
+        return 24;
+    else if (contains(line, "DELETEMAX MAXHEAP"))
+        return 25;
+    else if (contains(line, "DELETE AVLTREE"))
+        return 26;
+    else if (contains(line, "DELETE GRAPH"))
+        return 27;
+    else
+        return -1;  // Return -1 if no match is found
+}
 
 
 int main() {
-    MinHeap m;
-    cout<<m.isEmpty()<<endl;
-   m.insert(3                                                                                                                                        );
-   m.insert(10);
-   m.insert(1);
-   m.printHeap();
-    cout<<m.getMin()<<endl;
-   cout<<m.extractMin()<<endl;
-   m.printHeap();
-    cout<<m.isEmpty()<<endl;
+    MinHeap minHeap;
+    MaxHeap maxHeap;
+    AVLTree avlTree;
+    Graph graph;
+    HashTable hashTable;
+
+    std::ofstream output;
+    output.open("output.txt");
+    if (!output){
+        std::cerr<<"file did not open"<<std::endl;
+        return 1;
+    }
+    std::ifstream inputFile("commands.txt"); // Ανοίγει το αρχείο "filename.txt" για ανάγνωση
+
+    if (!inputFile.is_open()) {
+        std::cerr << "Unable to open file\n";
+        return 1;
+    }
+
+
+    // Εδώ μπορείς να διαβάζεις το αρχείο γραμμή προς γραμμή
+    std::string line;
+    while (std::getline(inputFile, line)) {
+        int c ;
+        c = caseCode(line);
+
+        if (c==1){//BUILD MINHEAP
+            auto start = std::chrono::high_resolution_clock::now();
+            std::string input = built(line.substr(14));
+
+            std::istringstream iss(input);
+            int number;
+            while (iss >> number) {
+               minHeap.insert(number);
+            }
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"BUILD MINHEAP Time: " << duration.count() << std::endl;
+
+        }
+        if (c==2){//BUILD MAXHEAP
+
+            std::string input = built(line.substr(14));
+
+            std::istringstream iss(input);
+            int number;
+            while (iss >> number) {
+                maxHeap.insert(number);
+            }
+
+        }
+        if (c==3){//BUILD AVLTREE
+            std::string input = built(line.substr(14));
+
+            std::istringstream iss(input);
+            int number;
+            while (iss >> number) {
+                maxHeap.insert(number);
+            }
+        }
+        if (c==4){//BUILD GRAPH
+            std::string input = built(line.substr(12));
+
+            std::istringstream iss(input);
+            int number;
+            while (iss >> number) {
+                graph.insert(number); //niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiick
+            }
+
+        }
+        if (c==5){
+            std::string input = built(line.substr(12));
+
+            std::istringstream iss(input);
+            int number;
+            while (iss >> number) {
+                hashTable.insert(number); //niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiick
+            }
+        }
+        if(c==6){//GETSIZE MINHEAP
+            int size;
+            auto start = std::chrono::high_resolution_clock::now();
+            size = minHeap.getSize();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"GETSIZE MINHEAP size "<< size <<"time: "<< duration.count()<<std::endl;
+        }
+
+
+
+
+
+
+
+        std::cout << line << std::endl;
+    }
+
+    output.close();
+    inputFile.close(); // Κλείσιμο του αρχείου μετά το πέρας της ανάγνωσης
+
+
+
+
     return 0;
 }

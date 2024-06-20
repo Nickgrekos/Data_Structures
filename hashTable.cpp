@@ -4,11 +4,11 @@
 
 //nick
 //Nikiforos Grekos
-#include "hashTable.h"
+#include "HashTable.h"
 #include <string>
 using namespace std;
 
-hashTable::hashTable() {
+HashTable::HashTable() {
     int i;
     size = 0;
     //subject to be changed
@@ -20,16 +20,16 @@ hashTable::hashTable() {
     }
 }
 
-int hashTable::getSize() const {
+int HashTable::getSize() const {
     return size;
 }
 
-int hashTable::hashFunction(int num, int cap){
+int HashTable::hashFunction(int num, int cap){
         const unsigned int primeMultiplier = 2654435761u;
         return ( num * primeMultiplier) % cap;
 }
 
-void hashTable::resize() {
+void HashTable::resize() {
     int newCapacity = capacity * 2;
     int* newArray = new int[newCapacity];
     bool* newValid = new bool[newCapacity];
@@ -59,7 +59,7 @@ void hashTable::resize() {
 }
 
 //returns "SUCCESS" or "FAILURE"
-string hashTable::search(int num){
+string HashTable::search(int num){
         int h = hashFunction(num, capacity);
 
         if (!valid[h])
@@ -78,7 +78,7 @@ string hashTable::search(int num){
         }
         return "something went really wrong";
     }
-void hashTable::insert(int num) {
+void HashTable::insert(int num) {
         if (size >= capacity * 0.7) {
             resize();
         }

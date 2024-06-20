@@ -112,3 +112,7 @@ void MinHeap::resize() {
     heap = newHeap;
     capacity = newCapacity;
 }
+
+int MinHeap::getSize() const {
+    return size;
+}
