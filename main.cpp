@@ -5,33 +5,23 @@
 #include <iostream>
 #include <string>
 #include <graph.h>
+#include <maxHeap.h>
+#include <AVLTree.h>
+#include <miniHeap.h>
 using namespace std;
 #include "hashTable.h"
 
 
 int main() {
-
-    graph g;
-    g.insert(1,2,6);
-
-    g.insert(2,3,5);
-
-    g.insert(1,4,1);
-
-    g.insert(4,2,2);
-
-    g.insert(4,5,1);
-
-    g.insert(2,5,2);
-
-    g.insert(5,3,5);
-
-    g.printGraphArray();
-    cout<<"shortest path: "<<g.computeShortestPath(1,5);
-
-    //g.computeSpanningTree();
-
-    cout<<"num of connected components:" << g.findConnectedComponents();
-
+    MinHeap m;
+    cout<<m.isEmpty()<<endl;
+   m.insert(3                                                                                                                                        );
+   m.insert(10);
+   m.insert(1);
+   m.printHeap();
+    cout<<m.getMin()<<endl;
+   cout<<m.extractMin()<<endl;
+   m.printHeap();
+    cout<<m.isEmpty()<<endl;
     return 0;
 }
