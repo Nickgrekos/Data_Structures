@@ -26,9 +26,11 @@ public:
     void remove(int key);
     bool find(int key) const;
     void printTree() const;
+    int getSize() const;
 
 private:
     Node* root;
+    int nodeCount;
 
     Node* insert(Node* node, int key);
     Node* remove(Node* node, int key);

@@ -1,10 +1,6 @@
-//
-// Created by George Albanidis on 16/5/24.
-//
-
 #include "AVLTree.h"
 
-AVLTree::AVLTree() : root(nullptr) {}
+AVLTree::AVLTree() : root(nullptr), nodeCount(0) {}
 
 AVLTree::~AVLTree() {
     destroyTree(root);
@@ -12,10 +8,14 @@ AVLTree::~AVLTree() {
 
 void AVLTree::insert(int key) {
     root = insert(root, key);
+    nodeCount++;
 }
 
 void AVLTree::remove(int key) {
-    root = remove(root, key);
+    if (find(key)) {
+        root = remove(root, key);
+        nodeCount--;
+    }
 }
 
 bool AVLTree::find(int key) const {
@@ -34,6 +34,10 @@ bool AVLTree::find(int key) const {
 
 void AVLTree::printTree() const {
     printTree(root, 0);
+}
+
+int AVLTree::getSize() const {
+    return nodeCount;
 }
 
 Node* AVLTree::insert(Node* node, int key) {

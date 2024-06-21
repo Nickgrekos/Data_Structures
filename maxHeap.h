@@ -27,6 +27,10 @@ private:
     int* heap;
     int capacity;
     int size;
+public:
+    int getSize() const;
+
+private:
 
     void heapifyUp(int index);
     void heapifyDown(int index);

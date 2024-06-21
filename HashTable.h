@@ -16,7 +16,7 @@ private:
 
     //hash funtion
     int hashFunction(int num, int cap);
-    //expands the size of the hash table
+    //expands the getSize of the hash table
     void resize();
 public:
     //Constructor

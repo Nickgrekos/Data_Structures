@@ -116,3 +116,7 @@ void MaxHeap::resize() {
     heap = newHeap;
     capacity = newCapacity;
 }
+
+int MaxHeap::getSize() const {
+    return size;
+}

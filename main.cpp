@@ -176,7 +176,9 @@ int main() {
 
             std::istringstream iss(input);
             int number;
+
             while (iss >> number) {
+
                 graph.insert(number); //niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiick
             }
 
@@ -196,8 +198,26 @@ int main() {
             size = minHeap.getSize();
             auto end = std::chrono::high_resolution_clock::now();
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
-            output<<"GETSIZE MINHEAP size "<< size <<"time: "<< duration.count()<<std::endl;
+            output<<"GETSIZE MINHEAP getSize "<< size <<" time: "<< duration.count()<<std::endl;
         }
+        if(c==7){//GETSIZE MAXHEAP
+            int size;
+            auto start = std::chrono::high_resolution_clock::now();
+            size = maxHeap.getSize();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"GETSIZE MAXHEAP getSize "<< size <<" time: "<< duration.count()<<std::endl;
+        }
+        if(c==8){//GETSIZE AVLTREE
+            int size;
+            auto start = std::chrono::high_resolution_clock::now();
+            size = avlTree.getSize();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"GETSIZE AVLTREE getSize "<< size <<" time: "<< duration.count()<<std::endl;
+        }
+
+
 
 
 
