@@ -172,25 +172,44 @@ int main() {
             }
         }
         if (c==4){//BUILD GRAPH
+            auto start = std::chrono::high_resolution_clock::now();
             std::string input = built(line.substr(12));
 
             std::istringstream iss(input);
-            int number;
 
+            int number, num1, num2, weight, i;
+            i=1;
             while (iss >> number) {
-
-                graph.insert(number); //niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiick
+                if (i==1) {
+                    num1 = number;
+                    i++;
+                }
+                else if (i==2) {
+                    num2 = number;
+                    i++;
+                }
+                else if (i==3) {
+                    weight = number;
+                    graph.insert(num1, num2, weight);
+                    i=1;
+                }
             }
-
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"BUILD GRAPH Time: " << duration.count() << std::endl;
         }
-        if (c==5){
-            std::string input = built(line.substr(12));
+        if (c==5){//BUILD HASHTABLE
+            auto start = std::chrono::high_resolution_clock::now();
+            std::string input = built(line.substr(16));
 
             std::istringstream iss(input);
             int number;
             while (iss >> number) {
-                hashTable.insert(number); //niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiick
+                hashTable.insert(number);
             }
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"BUILD HASHTABLE Time: " << duration.count() << std::endl;
         }
         if(c==6){//GETSIZE MINHEAP
             int size;
@@ -216,23 +235,107 @@ int main() {
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
             output<<"GETSIZE AVLTREE getSize "<< size <<" time: "<< duration.count()<<std::endl;
         }
+        if(c==9){//GETSIZE GRAPH
+            int numOfVer, numOfEdg;
+            auto start = std::chrono::high_resolution_clock::now();
+            numOfVer = graph.getNumOfVer();
+            numOfEdg = graph.getNumOfEdg();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"GETSIZE GRAPH number of vertices: "<< numOfVer <<" number of edges: "<< numOfEdg <<" time: "<< duration.count()<<std::endl;
+        }
+        if(c==10){//GETSIZE HASHTABLE
+            int size;
+            auto start = std::chrono::high_resolution_clock::now();
+            size = hashTable.getSize();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"GETSIZE HASHTABLE size: "<< size <<" time: "<< duration.count()<<std::endl;
+        }
 
 
 
 
 
+        if(c==15){//SEARCH HASHTABLE
+            int num;
+            string result;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(17));
+            num = stoi(input);//converting string to int
+            result = hashTable.search(num);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"SEARCH HASHTABLE "<< num << " result: " << result <<" time: "<< duration.count()<<std::endl;
+        }
+        if(c==16){//COMPUTESHORTESTPATH GRAPH
+            int num1, num2, result;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(26));
+            istringstream iss(input);
+            iss >> num1 >> num2;
+            result = graph.computeShortestPath(num1, num2);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"COMPUTESHORTESTPATH GRAPH "<< num1 <<", "<< num2 << " result: " << result <<" time: "<< duration.count()<<std::endl;
+        }
+        if(c==17){//COMPUTESPANNINGTREE GRAPH
+            int cost;
+            auto start = std::chrono::high_resolution_clock::now();
+            cost = graph.computeSpanningTree();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"COMPUTESPANNINGTREE GRAPH cost: "<< cost <<" time: "<< duration.count()<<std::endl;
+        }
+        if(c==18){//FINDCONNECTEDCOMPONENTS GRAPH
+            int numOfComp;
+            auto start = std::chrono::high_resolution_clock::now();
+            numOfComp = graph.findConnectedComponents();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"FINDCONNECTEDCOMPONENTS GRAPH number of components: "<< numOfComp <<" time: "<< duration.count()<<std::endl;
+        }
 
 
 
 
+        if(c==22){//INSERT HASHTABLE
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(17));
+            num = stoi(input);//converting string to int
+            hashTable.insert(num);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"INSERT HASHTABLE "<< num <<" time: "<< duration.count()<<std::endl;
+        }
+        if(c==23){//INSERT GRAPH
+            int num1, num2, weight ;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(13));
+            istringstream iss(input);
+            iss >> num1 >> num2 >> weight;
+            graph.insert(num1, num2, weight);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"INSERT GRAPH "<< num1 <<", "<< num2 << ", weight: "<< weight << " time: "<< duration.count()<<std::endl;
+        }
+        if(c==27){//DELETE GRAPH
+            int num1, num2;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(13));
+            istringstream iss(input);
+            iss >> num1 >> num2;
+            graph.deleteEdge(num1, num2);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"DELETE GRAPH "<< num1 <<", "<< num2 << " time: "<< duration.count()<<std::endl;
+        }
         std::cout << line << std::endl;
     }
 
     output.close();
     inputFile.close(); // Κλείσιμο του αρχείου μετά το πέρας της ανάγνωσης
-
-
-
 
     return 0;
 }
