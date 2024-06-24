@@ -5,7 +5,6 @@
 #ifndef DOMES_2024_AVLTREE_H
 #define DOMES_2024_AVLTREE_H
 
-
 #include <iostream>
 
 struct Node {
@@ -26,7 +25,8 @@ public:
     void remove(int key);
     bool find(int key) const;
     void printTree() const;
-    int getSize() const;
+    int size() const;
+    int findMin() const; // New method to find the minimum key
 
 private:
     Node* root;
@@ -34,7 +34,7 @@ private:
 
     Node* insert(Node* node, int key);
     Node* remove(Node* node, int key);
-    Node* findMin(Node* node) const;
+    Node* findMinNode(Node* node) const; // Helper method to find the minimum node
     Node* removeMin(Node* node);
     Node* rotateLeft(Node* node);
     Node* rotateRight(Node* node);
@@ -45,8 +45,6 @@ private:
     void printTree(Node* node, int indent) const;
     void destroyTree(Node* node);
 };
-
-
 
 
 #endif //DOMES_2024_AVLTREE_H

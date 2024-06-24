@@ -230,7 +230,7 @@ int main() {
         if(c==8){//GETSIZE AVLTREE
             int size;
             auto start = std::chrono::high_resolution_clock::now();
-            size = avlTree.getSize();
+            size = avlTree.size();
             auto end = std::chrono::high_resolution_clock::now();
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
             output<<"GETSIZE AVLTREE getSize "<< size <<" time: "<< duration.count()<<std::endl;
@@ -253,10 +253,48 @@ int main() {
             output<<"GETSIZE HASHTABLE size: "<< size <<" time: "<< duration.count()<<std::endl;
         }
 
+        if(c==11){//FINDMIN MINHEAP
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            num = minHeap.getMin();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"FINDMIN MINHEAP min: "<< num <<" time: "<< duration.count()<<std::endl;
+        }
 
+        if (c==12){//FINDMAX MAXHEAP
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            num = maxHeap.getMax();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"FINDMAX MAXHEAP max: "<< num <<" time: "<< duration.count()<<std::endl;
+        }
 
+        if (c==13){//FINDMIN AVLTREE
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            num = avlTree.findMin();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"FINDMIN AVLTREE min: "<< num <<" time: "<< duration.count()<<std::endl;
+        }
 
-
+        if (c==14){//SEARCH AVLTREE
+            bool is;
+            auto start = std::chrono::high_resolution_clock::now();
+            std::string input = built(line.substr(15));
+            int num;
+            num = stoi(input);
+            is = avlTree.find(num);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            if (is){
+                output<<"SEARCH AVLTREE : SUCCESS num: "<< num <<" time: "<< duration.count()<<std::endl;
+            } else{
+                output<<"SEARCH AVLTREE : FAILURE time: "<< duration.count()<<std::endl;
+            }
+        }
         if(c==15){//SEARCH HASHTABLE
             int num;
             string result;
@@ -295,9 +333,38 @@ int main() {
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
             output<<"FINDCONNECTEDCOMPONENTS GRAPH number of components: "<< numOfComp <<" time: "<< duration.count()<<std::endl;
         }
+        if (c==19){//INSERT MAXHEAP
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(15));
+            num = stoi(input);//converting string to int
+            maxHeap.insert(num);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"INSERT MAXHEAP "<< num <<" time: "<< duration.count()<<std::endl;
+        }
 
+        if (c==20){//INSERT MINHEAP
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(15));
+            num = stoi(input);//converting string to int
+            minHeap.insert(num);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"INSERT MINHEAP "<< num <<" time: "<< duration.count()<<std::endl;
+        }
 
-
+        if (c==21){//INSERT AVLTREE
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(15));
+            num = stoi(input);//converting string to int
+            avlTree.insert(num);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"INSERT AVLTREE "<< num <<" time: "<< duration.count()<<std::endl;
+        }
 
         if(c==22){//INSERT HASHTABLE
             int num;
@@ -319,6 +386,34 @@ int main() {
             auto end = std::chrono::high_resolution_clock::now();
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
             output<<"INSERT GRAPH "<< num1 <<", "<< num2 << ", weight: "<< weight << " time: "<< duration.count()<<std::endl;
+        }
+        if (c==24){//DELETEMIN MINHEAP
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            num = minHeap.extractMin();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"DELETEMIN MINHEAP "<< num <<" time: "<< duration.count()<<std::endl;
+        }
+
+        if (c==25){//DELETEMAX MAXHEAP
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            num = maxHeap.extractMax();
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"DELETEMIN MAXHEAP "<< num <<" time: "<< duration.count()<<std::endl;
+        }
+
+        if (c==26){//DELETE AVLTREE
+            int num;
+            auto start = std::chrono::high_resolution_clock::now();
+            string input = built(line.substr(15));
+            num = stoi(input);//converting string to int
+            avlTree.remove(num);
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"DELETE AVLTREE "<< num <<" time: "<< duration.count()<<std::endl;
         }
         if(c==27){//DELETE GRAPH
             int num1, num2;

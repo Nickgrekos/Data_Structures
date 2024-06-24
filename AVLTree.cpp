@@ -36,8 +36,16 @@ void AVLTree::printTree() const {
     printTree(root, 0);
 }
 
-int AVLTree::getSize() const {
+int AVLTree::size() const {
     return nodeCount;
+}
+
+int AVLTree::findMin() const {
+    if (root == nullptr) {
+        throw std::runtime_error("Tree is empty");
+    }
+    Node* minNode = findMinNode(root);
+    return minNode->key;
 }
 
 Node* AVLTree::insert(Node* node, int key) {
@@ -69,7 +77,7 @@ Node* AVLTree::remove(Node* node, int key) {
         if (right == nullptr) {
             return left;
         }
-        Node* min = findMin(right);
+        Node* min = findMinNode(right);
         min->right = removeMin(right);
         min->left = left;
         return balance(min);
@@ -77,7 +85,7 @@ Node* AVLTree::remove(Node* node, int key) {
     return balance(node);
 }
 
-Node* AVLTree::findMin(Node* node) const {
+Node* AVLTree::findMinNode(Node* node) const {
     while (node->left != nullptr) {
         node = node->left;
     }
