@@ -1,4 +1,4 @@
-//
+ //
 // Created by George Albanidis on 16/5/24.
 //
 //nick
@@ -119,13 +119,13 @@ int main() {
     HashTable hashTable;
 
     std::ofstream output;
-    output.open("outputs.txt");
+    output.open("C:/Users/User/CLionProjects/domes-2024-2d/outputs.txt");
     if (!output){
         std::cerr<<"file did not open"<<std::endl;
         return 1;
     }
 
-    std::ifstream inputFile("commands.txt");// Ανοίγει το αρχείο "filename.txt" για ανάγνωση
+    std::ifstream inputFile("C:/Users/User/CLionProjects/domes-2024-2d/commands.txt");// Ανοίγει το αρχείο "commands.txt" για ανάγνωση
 
     if (!inputFile.is_open()) {
         std::cerr << "Unable to open file\n";
@@ -140,7 +140,6 @@ int main() {
 
         if (c==1){//BUILD MINHEAP
             auto start = std::chrono::high_resolution_clock::now();
-            std::cout <<" 1"<<endl;
             std::string input = built(line.substr(14));
 
             std::istringstream iss(input);
@@ -155,8 +154,6 @@ int main() {
         }
         if (c==2){//BUILD MAXHEAP
             auto start = std::chrono::high_resolution_clock::now();
-            std::cout <<" 2"<<endl;
-
             std::string input = built(line.substr(14));
 
             std::istringstream iss(input);
@@ -171,14 +168,12 @@ int main() {
         }
         if (c==3){//BUILD AVLTREE
             auto start = std::chrono::high_resolution_clock::now();
-            std::cout <<" 3"<<endl;
-
             std::string input = built(line.substr(14));
 
             std::istringstream iss(input);
             int number;
             while (iss >> number) {
-                maxHeap.insert(number);
+                avlTree.insert(number);
             }
             auto end = std::chrono::high_resolution_clock::now();
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
@@ -296,23 +291,23 @@ int main() {
         if (c==14){//SEARCH AVLTREE
             bool is;
             auto start = std::chrono::high_resolution_clock::now();
-            std::string input = built(line.substr(15));
+            std::string input = line.substr(15);
             int num;
             num = stoi(input);
             is = avlTree.find(num);
             auto end = std::chrono::high_resolution_clock::now();
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
             if (is){
-                output<<"SEARCH AVLTREE : SUCCESS num: "<< num <<" time: "<< duration.count()<<std::endl;
+                output<<"SEARCH AVLTREE "<< num << " result: SUCCESS time: "<< duration.count()<<std::endl;
             } else{
-                output<<"SEARCH AVLTREE : FAILURE time: "<< duration.count()<<std::endl;
+                output<<"SEARCH AVLTREE "<< num << " result: FAILURE time: "<< duration.count()<<std::endl;
             }
         }
         if(c==15){//SEARCH HASHTABLE
             int num;
             string result;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(17));
+            string input = line.substr(17);
             num = stoi(input);//converting string to int
             result = hashTable.search(num);
             auto end = std::chrono::high_resolution_clock::now();
@@ -322,7 +317,7 @@ int main() {
         if(c==16){//COMPUTESHORTESTPATH GRAPH
             int num1, num2, result;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(26));
+            string input = line.substr(26);
             istringstream iss(input);
             iss >> num1 >> num2;
             result = graph.computeShortestPath(num1, num2);
@@ -349,7 +344,7 @@ int main() {
         if (c==19){//INSERT MAXHEAP
             int num;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(15));
+            string input = line.substr(15);
             num = stoi(input);//converting string to int
             maxHeap.insert(num);
             auto end = std::chrono::high_resolution_clock::now();
@@ -360,7 +355,7 @@ int main() {
         if (c==20){//INSERT MINHEAP
             int num;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(15));
+            string input = line.substr(15);
             num = stoi(input);//converting string to int
             minHeap.insert(num);
             auto end = std::chrono::high_resolution_clock::now();
@@ -371,7 +366,7 @@ int main() {
         if (c==21){//INSERT AVLTREE
             int num;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(15));
+            string input = line.substr(15);
             num = stoi(input);//converting string to int
             avlTree.insert(num);
             auto end = std::chrono::high_resolution_clock::now();
@@ -382,7 +377,7 @@ int main() {
         if(c==22){//INSERT HASHTABLE
             int num;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(17));
+            string input = line.substr(17);
             num = stoi(input);//converting string to int
             hashTable.insert(num);
             auto end = std::chrono::high_resolution_clock::now();
@@ -392,7 +387,7 @@ int main() {
         if(c==23){//INSERT GRAPH
             int num1, num2, weight ;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(13));
+            string input = line.substr(13);
             istringstream iss(input);
             iss >> num1 >> num2 >> weight;
             graph.insert(num1, num2, weight);
@@ -421,7 +416,7 @@ int main() {
         if (c==26){//DELETE AVLTREE
             int num;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(15));
+            string input = line.substr(15);
             num = stoi(input);//converting string to int
             avlTree.remove(num);
             auto end = std::chrono::high_resolution_clock::now();
@@ -431,7 +426,7 @@ int main() {
         if(c==27){//DELETE GRAPH
             int num1, num2;
             auto start = std::chrono::high_resolution_clock::now();
-            string input = built(line.substr(13));
+            string input = line.substr(13);
             istringstream iss(input);
             iss >> num1 >> num2;
             graph.deleteEdge(num1, num2);
@@ -439,7 +434,7 @@ int main() {
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
             output<<"DELETE GRAPH "<< num1 <<", "<< num2 << " time: "<< duration.count()<<std::endl;
         }
-        std::cout << line << std::endl;
+        //std::cout << line << std::endl;
     }
 
     output.close();
