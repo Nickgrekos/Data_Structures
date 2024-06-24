@@ -119,18 +119,18 @@ int main() {
     HashTable hashTable;
 
     std::ofstream output;
-    output.open("output.txt");
+    output.open("outputs.txt");
     if (!output){
         std::cerr<<"file did not open"<<std::endl;
         return 1;
     }
-    std::ifstream inputFile("commands.txt"); // Ανοίγει το αρχείο "filename.txt" για ανάγνωση
+
+    std::ifstream inputFile("commands.txt");// Ανοίγει το αρχείο "filename.txt" για ανάγνωση
 
     if (!inputFile.is_open()) {
         std::cerr << "Unable to open file\n";
         return 1;
     }
-
 
     // Εδώ μπορείς να διαβάζεις το αρχείο γραμμή προς γραμμή
     std::string line;
@@ -140,7 +140,7 @@ int main() {
 
         if (c==1){//BUILD MINHEAP
             auto start = std::chrono::high_resolution_clock::now();
-            std::cout
+            std::cout <<" 1"<<endl;
             std::string input = built(line.substr(14));
 
             std::istringstream iss(input);
@@ -154,6 +154,8 @@ int main() {
 
         }
         if (c==2){//BUILD MAXHEAP
+            auto start = std::chrono::high_resolution_clock::now();
+            std::cout <<" 2"<<endl;
 
             std::string input = built(line.substr(14));
 
@@ -162,9 +164,15 @@ int main() {
             while (iss >> number) {
                 maxHeap.insert(number);
             }
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"BUILD MAXHEAP Time: " << duration.count() << std::endl;
 
         }
         if (c==3){//BUILD AVLTREE
+            auto start = std::chrono::high_resolution_clock::now();
+            std::cout <<" 3"<<endl;
+
             std::string input = built(line.substr(14));
 
             std::istringstream iss(input);
@@ -172,6 +180,9 @@ int main() {
             while (iss >> number) {
                 maxHeap.insert(number);
             }
+            auto end = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+            output<<"BUILD AVLTREE Time: " << duration.count() << std::endl;
         }
         if (c==4){//BUILD GRAPH
             auto start = std::chrono::high_resolution_clock::now();
