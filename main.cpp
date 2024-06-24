@@ -22,7 +22,8 @@ std::string built(const std::string& filename){
     std::ifstream inputFile(filename); // Ανοίγει το αρχείο "filename.txt" για ανάγνωση
 
     if (!inputFile.is_open()) {
-        std::cerr << "Unable to open file\n";
+        std::cerr << filename << " Unable to open file\n";
+        return "Unable to open file";
     } else {
         // Εδώ μπορείς να διαβάζεις το αρχείο γραμμή προς γραμμή
         std::string line;
@@ -139,6 +140,7 @@ int main() {
 
         if (c==1){//BUILD MINHEAP
             auto start = std::chrono::high_resolution_clock::now();
+            std::cout
             std::string input = built(line.substr(14));
 
             std::istringstream iss(input);
