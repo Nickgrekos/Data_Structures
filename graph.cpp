@@ -172,11 +172,6 @@ int Graph::computeShortestPath(int num1, int num2) {
 
 }
 
-
-//missing funtion for the computeSpanningTree() funtion to work
-bool createsCycle() {
-}
-
 //supoting funtion for quick short
 void swap(int &a, int &b) {
     int temp = a;

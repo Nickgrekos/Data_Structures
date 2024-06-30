@@ -119,13 +119,13 @@ int main() {
     HashTable hashTable;
 
     std::ofstream output;
-    output.open("C:/Users/User/CLionProjects/domes-2024-2d/outputs.txt");
+    output.open("/Users/georgealbanidis/CLionProjects/domes-2024/outputs.txt");
     if (!output){
         std::cerr<<"file did not open"<<std::endl;
         return 1;
     }
 
-    std::ifstream inputFile("C:/Users/User/CLionProjects/domes-2024-2d/commands.txt");// Ανοίγει το αρχείο "commands.txt" για ανάγνωση
+    std::ifstream inputFile("/Users/georgealbanidis/CLionProjects/domes-2024/commands.txt");// Ανοίγει το αρχείο "commands.txt" για ανάγνωση
 
     if (!inputFile.is_open()) {
         std::cerr << "Unable to open file\n";
@@ -436,9 +436,7 @@ int main() {
         }
         //std::cout << line << std::endl;
     }
-
     output.close();
     inputFile.close(); // Κλείσιμο του αρχείου μετά το πέρας της ανάγνωσης
-
     return 0;
 }
