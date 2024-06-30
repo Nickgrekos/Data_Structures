@@ -1,7 +1,7 @@
  //
 // Created by George Albanidis on 16/5/24.
+// co-writer Nikiforos Grekos
 //
-//nick
 #include <iostream>
 #include <string>
 #include <Graph.h>
@@ -11,20 +11,25 @@
 #include <fstream>
 #include <sstream>
 #include <chrono>
-
-using namespace std;
 #include "HashTable.h"
+using namespace std;
 
+/*
+ *μεταβλητη τυπου string που περιεχει το ονομα του αρχειου "commands.txt" αν το προγραμμα αδυνατει να
+ *ανοιξει το αρχειο, η μεταβλητή commads μπορει να αλλαξει στο abloslute path του αρχειου
+*/
+const string commandsFname = "commands.txt";
 
+const string outputFname = "output.txt";
 
-//φτιαχνει ενα στρινγ για να ρο σρησημοποιησουμε υσ εισοδο για τησ δομες
+//φτιαχνει ενα στρινγ πο τα περιεχομεαν ενος φακελου για να τα χρησιμοποιησουμε στην δημιουργεια των δομων
 std::string built(const std::string& filename){
     std::ifstream inputFile(filename); // Ανοίγει το αρχείο "filename.txt" για ανάγνωση
 
     if (!inputFile.is_open()) {
-        std::cerr << filename << " Unable to open file\n";
+        std::cerr << filename << " Unable to open file (try changing the name of the files on commands.txt to the ablolute path)\n";
         return "Unable to open file";
-    } else {
+    }else {
         // Εδώ μπορείς να διαβάζεις το αρχείο γραμμή προς γραμμή
         std::string line;
         std::stringstream buffer;
@@ -118,17 +123,18 @@ int main() {
     Graph graph;
     HashTable hashTable;
 
+
     std::ofstream output;
-    output.open("/Users/georgealbanidis/CLionProjects/domes-2024/outputs.txt");
+
+    output.open(outputFname);
     if (!output){
-        std::cerr<<"file did not open"<<std::endl;
+        std::cerr<<"output file did not open (try changing outputFname to ablolute path)"<<std::endl;
         return 1;
     }
-
-    std::ifstream inputFile("/Users/georgealbanidis/CLionProjects/domes-2024/commands.txt");// Ανοίγει το αρχείο "commands.txt" για ανάγνωση
+    std::ifstream inputFile(commandsFname);// Ανοίγει το αρχείο "commands.txt" για ανάγνωση αν δεν δουλευει αντικαταστησε το ονομα με το ablsolute path του αρχειου
 
     if (!inputFile.is_open()) {
-        std::cerr << "Unable to open file\n";
+        std::cerr << "Unable to open file (try changing commandsFname to ablolute path)\n";
         return 1;
     }
 
@@ -434,7 +440,6 @@ int main() {
             auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
             output<<"DELETE GRAPH "<< num1 <<", "<< num2 << " time: "<< duration.count()<<std::endl;
         }
-        //std::cout << line << std::endl;
     }
     output.close();
     inputFile.close(); // Κλείσιμο του αρχείου μετά το πέρας της ανάγνωσης
