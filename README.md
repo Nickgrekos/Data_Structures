@@ -2,83 +2,84 @@
 ______________________________________________________________
 A University project on the subject of data structures in c++ 
 _______________________________________________________________
+# 🚀 Data Structures & Performance Analysis in C++
 
 ## 📌 Overview
-This project is a comprehensive implementation and evaluation of fundamental data structures in C++. The goal is to build each structure from scratch and analyze their performance through a unified command-driven system.
 
-The program reads commands from an input file and executes operations on different data structures while measuring execution time.
-
----
-
-## 🚀 Features
-
-- Custom implementation of core data structures:
-  - Min Heap
-  - Max Heap
-  - AVL Tree
-  - Graph
-  - Hash Table
-
-- Command-based execution system
-- Performance measurement using high-resolution timers
-- File-based input/output handling
-- Support for multiple operations per structure
+This project implements core data structures **from scratch in C++** and evaluates their performance through a command-driven system.
+Each operation is executed and timed, allowing comparison between different structures.
 
 ---
 
-## 🧠 Implemented Data Structures
+## 🧠 Implemented Structures
 
-All data structures **were fully implemented from scratch**, including their internal logic and methods:
+All data structures and their methods were **fully developed collaboratively**:
 
-### 🔹 Min Heap / Max Heap
-- Insert
-- Extract Min / Max
-- Get Size
-- Build from dataset
-
-### 🔹 AVL Tree
-- Self-balancing binary search tree
-- Insert
-- Delete
-- Search
-- Find Minimum
-- Get Size
-
-### 🔹 Hash Table
-- Insert
-- Search
-- Get Size
-
-### 🔹 Graph
-- Insert Edge
-- Delete Edge
-- Compute Shortest Path
-- Compute Spanning Tree
-- Find Connected Components
-- Get number of vertices and edges
+* **Min Heap / Max Heap** → insert, extract, size, build
+* **AVL Tree** → insert, delete, search, find min, self-balancing
+* **Hash Table** → insert, search, size
+* **Graph** → insert/delete edge, shortest path, spanning tree, connected components
 
 ---
 
 ## ⚙️ How It Works
 
-The program reads commands from a file (`commands.txt`) such as:
+The program reads commands from `commands.txt`, executes them, and writes results to `output.txt`.
 
+### Example
 
-BUILD MINHEAP file.txt
-INSERT AVLTREE 10
-SEARCH HASHTABLE 25
-
+```
+BUILD MINHEAP data.txt
+INSERT AVLTREE 42
+SEARCH HASHTABLE 15
+```
 
 Each command:
-1. Triggers the corresponding data structure operation
-2. Measures execution time using `std::chrono`
-3. Writes the result to `output.txt`
+
+* Executes the operation
+* Measures time using `std::chrono`
+* Logs the result
 
 ---
 
-## 📊 Performance Measurement
+## ⏱️ Performance
 
-Execution time is measured in microseconds for each operation using:
+Execution time is measured in microseconds using:
 
-```cpp
+```
 std::chrono::high_resolution_clock
+```
+
+---
+
+## 👨‍💻 Authors
+
+* George Albanidis
+* Nikiforos Grekos
+
+> All data structures were implemented from scratch as part of this project.
+
+---
+
+## 🎯 Purpose
+
+* Understand internal workings of data structures
+* Compare performance in practice
+* Strengthen C++ and algorithm design skills
+
+---
+
+## 🛠️ Technologies
+
+* C++
+* File handling (`fstream`)
+* Time measurement (`chrono`)
+
+---
+
+## ⭐ Highlights
+
+* Custom implementations (no STL for core logic)
+* Performance-focused design
+* Clean, modular structure
+
