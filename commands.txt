@@ -1,8 +1,8 @@
-BUILD MINHEAP /Users/georgealbanidis/CLionProjects/domes-2024/random_numbers_million.txt
-BUILD MAXHEAP /Users/georgealbanidis/CLionProjects/domes-2024/random_numbers_million.txt
-BUILD AVLTREE /Users/georgealbanidis/CLionProjects/domes-2024/random_numbers_million.txt
-BUILD GRAPH /Users/georgealbanidis/CLionProjects/domes-2024/graphbuild.txt
-BUILD HASHTABLE /Users/georgealbanidis/CLionProjects/domes-2024/random_numbers_million.txt
+BUILD MINHEAP C:/Users/User/CLionProjects/domes-2024-4/numbers
+BUILD MAXHEAP C:/Users/User/CLionProjects/domes-2024-4/numbers
+BUILD AVLTREE C:/Users/User/CLionProjects/domes-2024-4/numbers
+BUILD GRAPH C:/Users/User/CLionProjects/domes-2024-4/graphbuild.txt
+BUILD HASHTABLE numbers
 INSERT MAXHEAP 100
 INSERT MINHEAP -1
 INSERT AVLTREE 9
